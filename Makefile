@@ -1,7 +1,7 @@
 CC := gcc
 CFLAGS := -O0 -Wall -Wextra -Werror -pthread
 
-.PHONY: all part1 benchmark clean test
+.PHONY: all part1 benchmark plots clean test
 
 all: part1
 
@@ -28,6 +28,9 @@ test: bin/philosophes bin/producer_consumer bin/reader_writer
 
 benchmark:
 	bash src/part1/benchmark_part1.sh
+
+plots:
+	python3 graphes/generate_plot.py
 
 clean:
 	rm -rf bin

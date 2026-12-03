@@ -6,11 +6,11 @@
 - `src/part1/producer_consumer.c` : implémentation POSIX du problème des producteurs-consommateurs (tâche 1.2).
 - `src/part1/reader_writer.c` : implémentation POSIX du problème lecteurs-écrivains avec priorité aux écrivains (tâche 1.3).
 - `src/part1/benchmark_part1.sh` : mesures répétées des trois programmes et export de leurs résultats en CSV.
+- `graphes/generate_plot.py` : création des graphiques PDF à partir des fichiers CSV.
 - `src/part2/` : fichiers prévus pour la partie 2 et les variantes TAS/TATAS.
-- `graphes/generate_plot.py` : emplacement prévu pour la génération des graphiques.
 - `Makefile` : compilation, tests simples et nettoyage.
 
-Les tâches 1.1, 1.2, 1.3 et 1.4 sont implémentées. Les autres fichiers listés sont des emplacements prévus pour les tâches suivantes.
+Les tâches 1.1 à 1.5 sont implémentées. Les autres fichiers listés sont des emplacements prévus pour les tâches suivantes.
 
 ## Compiler
 
@@ -90,10 +90,20 @@ Le script compile les programmes puis effectue cinq mesures pour chaque configur
 
 Les fichiers `philosophes.csv`, `producer_consumer.csv` et `reader_writer.csv` sont créés dans `results/part1/` et réinitialisés à chaque lancement. Les temps sont enregistrés en millisecondes.
 
+## Créer les graphiques
+
+Après avoir généré les CSV avec `make benchmark`, lancez :
+
+```sh
+make plots
+```
+
+Cette commande crée `graphes/philosophes.pdf`, `graphes/producer_consumer.pdf` et `graphes/reader_writer.pdf`. Chaque graphique montre la moyenne des cinq mesures avec des barres d'erreur représentant l'écart-type; l'axe du temps commence à zéro. Le script utilise la bibliothèque Python Matplotlib.
+
 ```sh
 make clean
 ```
 
-Cette commande supprime le répertoire `bin/` et les exécutables compilés.
+Cette commande supprime les exécutables, les CSV et les graphiques PDF générés.
 
-La génération de graphiques n’a pas encore de commande d’exécution; elle sera documentée lorsqu’elle sera implémentée. L’interprétation détaillée des mesures a sa place dans le rapport, pas dans ce README.
+L’interprétation détaillée des mesures a sa place dans le rapport, pas dans ce README.
