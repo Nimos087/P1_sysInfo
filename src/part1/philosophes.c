@@ -13,9 +13,9 @@ typedef struct {
 
 static sem_t start_semaphore;
 
-static void *philosopher(void *argument)
+static void *philosopher(void *arg)
 {
-    philosopher_t *philosopher = argument;
+    philosopher_t *philosopher = arg;
     size_t left = philosopher->index;
     size_t right = (philosopher->index + 1) % philosopher->count;
     size_t first;
@@ -61,7 +61,7 @@ int main(int argc, char **argv)
     size_t created = 0;
     int result = 0;
 
-    (void)argc; //éviter un warning 
+    (void)argc;
     count = (size_t)strtoull(argv[1], NULL, 10);
     forks = malloc(count * sizeof(*forks));
     threads = malloc(count * sizeof(*threads));
@@ -73,10 +73,10 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    for (i = 0; i < count; ++i) {
+    for (i = 0; i < count; i++) {
         if (pthread_mutex_init(&forks[i], NULL) != 0) {
             size_t j;
-            for (j = 0; j < i; ++j) {
+            for (j = 0; j < i; j++) {
                 pthread_mutex_destroy(&forks[j]);
             }
             free(states);
@@ -87,7 +87,7 @@ int main(int argc, char **argv)
     }
 
     if (sem_init(&start_semaphore, 0, 0) != 0) {
-        for (i = 0; i < count; ++i) {
+        for (i = 0; i < count; i++) {
             pthread_mutex_destroy(&forks[i]);
         }
         free(states);
@@ -96,7 +96,7 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    for (i = 0; i < count; ++i) {
+    for (i = 0; i < count; i++) {
         states[i].index = i;
         states[i].count = count;
         states[i].forks = forks;
@@ -108,20 +108,20 @@ int main(int argc, char **argv)
         ++created;
     }
 
-    for (i = 0; i < created; ++i) {
+    for (i = 0; i < created; i++) {
         if (sem_post(&start_semaphore) != 0) {
             result = 1;
         }
     }
 
-    for (i = 0; i < created; ++i) {
+    for (i = 0; i < created; i++) {
         if (pthread_join(threads[i], NULL) != 0) {
             result = 1;
         }
     }
 
     sem_destroy(&start_semaphore);
-    for (i = 0; i < count; ++i) {
+    for (i = 0; i < count; i++) {
         pthread_mutex_destroy(&forks[i]);
     }
     free(states);

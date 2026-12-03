@@ -1,7 +1,6 @@
 #include <pthread.h>
 #include <semaphore.h>
 #include <stddef.h>
-#include <stdio.h>
 #include <stdlib.h>
 
 #define BUFFER_SIZE 8
@@ -22,7 +21,7 @@ static sem_t available_items;
 
 static void simulate_cpu_work(void)
 {
-    for (int i = 0; i < 10000; ++i) {
+    for (int i = 0; i < 10000; i++) {
     }
 }
 
@@ -52,9 +51,9 @@ static void *producer(void *argument)
     return NULL;
 }
 
-static void *consumer(void *argument)
+static void *consumer(void *arg)
 {
-    (void)argument;
+    (void)arg;
 
     while (1) {
         simulate_cpu_work();
@@ -86,6 +85,7 @@ int main(int argc, char **argv)
     producer_t *producer_states;
     size_t i;
 
+    (void)argc;
     producer_count = (size_t)strtoull(argv[1], NULL, 10);
     consumer_count = (size_t)strtoull(argv[2], NULL, 10);
 
@@ -123,32 +123,32 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    for (i = 0; i < consumer_count; ++i) {
+    for (i = 0; i < consumer_count; i++) {
         if (pthread_create(&consumers[i], NULL, consumer, NULL) != 0) {
             return 1;
         }
     }
 
-    for (i = 0; i < producer_count; ++i) {
+    for (i = 0; i < producer_count; i++) {
         producer_states[i].id = (int)i;
         if (pthread_create(&producers[i], NULL, producer, &producer_states[i]) != 0) {
             return 1;
         }
     }
 
-    for (i = 0; i < producer_count; ++i) {
+    for (i = 0; i < producer_count; i++) {
         if (pthread_join(producers[i], NULL) != 0) {
             return 1;
         }
     }
 
-    for (i = 0; i < consumer_count; ++i) {
+    for (i = 0; i < consumer_count; i++) {
         if (sem_post(&available_items) != 0) {
             return 1;
         }
     }
 
-    for (i = 0; i < consumer_count; ++i) {
+    for (i = 0; i < consumer_count; i++) {
         if (pthread_join(consumers[i], NULL) != 0) {
             return 1;
         }
