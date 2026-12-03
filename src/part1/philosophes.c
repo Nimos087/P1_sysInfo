@@ -61,11 +61,6 @@ int main(int argc, char **argv)
     size_t created = 0;
     int result = 0;
 
-    if (argc != 2) {
-        fprintf(stderr, "Usage: %s <nombre_de_philosophes>\n", argv[0]);
-        return 1;
-    }
-
     count = (size_t)strtoull(argv[1], NULL, 10);
     forks = malloc(count * sizeof(*forks));
     threads = malloc(count * sizeof(*threads));
