@@ -61,6 +61,7 @@ int main(int argc, char **argv)
     size_t created = 0;
     int result = 0;
 
+    (void)argc; //éviter un warning 
     count = (size_t)strtoull(argv[1], NULL, 10);
     forks = malloc(count * sizeof(*forks));
     threads = malloc(count * sizeof(*threads));
