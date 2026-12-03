@@ -1,7 +1,7 @@
 CC := gcc
 CFLAGS := -O0 -Wall -Wextra -Werror -pthread
 
-.PHONY: all part1 clean test
+.PHONY: all part1 benchmark clean test
 
 all: part1
 
@@ -26,5 +26,9 @@ test: bin/philosophes bin/producer_consumer bin/reader_writer
 	./bin/producer_consumer 1 1
 	./bin/reader_writer 1 1
 
+benchmark:
+	bash src/part1/benchmark_part1.sh
+
 clean:
 	rm -rf bin
+	rm -f graphes/*.pdf results/part1/*.csv

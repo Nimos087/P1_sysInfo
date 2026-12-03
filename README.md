@@ -5,12 +5,12 @@
 - `src/part1/philosophes.c` : implémentation POSIX du problème des philosophes (tâche 1.1).
 - `src/part1/producer_consumer.c` : implémentation POSIX du problème des producteurs-consommateurs (tâche 1.2).
 - `src/part1/reader_writer.c` : implémentation POSIX du problème lecteurs-écrivains avec priorité aux écrivains (tâche 1.3).
-- `src/part1/benchmark_part1.sh` : emplacement prévu pour le script de mesures de la partie 1.
+- `src/part1/benchmark_part1.sh` : mesures répétées des trois programmes et export de leurs résultats en CSV.
 - `src/part2/` : fichiers prévus pour la partie 2 et les variantes TAS/TATAS.
 - `graphes/generate_plot.py` : emplacement prévu pour la génération des graphiques.
 - `Makefile` : compilation, tests simples et nettoyage.
 
-Les tâches 1.1, 1.2 et 1.3 sont implémentées et compilées par le Makefile. Les autres fichiers listés sont des emplacements prévus pour les tâches suivantes.
+Les tâches 1.1, 1.2, 1.3 et 1.4 sont implémentées. Les autres fichiers listés sont des emplacements prévus pour les tâches suivantes.
 
 ## Compiler
 
@@ -78,10 +78,22 @@ make test
 
 Cette cible compile les programmes si nécessaire, lance les philosophes avec 2, 4 et 16 threads, puis lance les producteurs-consommateurs et les lecteurs-écrivains avec un thread de chaque type.
 
+## Mesurer les performances
+
+Depuis la racine du projet :
+
+```sh
+make benchmark
+```
+
+Le script compile les programmes puis effectue cinq mesures pour chaque configuration de threads totaux `[2, 4, 8, 16, 32]`. Pour les producteurs-consommateurs et les lecteurs-écrivains, le total est réparti également entre les deux types de threads. La sortie standard des exécutables est redirigée vers `/dev/null` pendant les mesures.
+
+Les fichiers `philosophes.csv`, `producer_consumer.csv` et `reader_writer.csv` sont créés dans `results/part1/` et réinitialisés à chaque lancement. Les temps sont enregistrés en millisecondes.
+
 ```sh
 make clean
 ```
 
 Cette commande supprime le répertoire `bin/` et les exécutables compilés.
 
-Les scripts de benchmark et la génération de graphiques ne disposent pas encore de commandes d’exécution : ils seront documentés lorsqu’ils seront implémentés. Les mesures et leur interprétation détaillée ont leur place dans le rapport, pas dans ce README.
+La génération de graphiques n’a pas encore de commande d’exécution; elle sera documentée lorsqu’elle sera implémentée. L’interprétation détaillée des mesures a sa place dans le rapport, pas dans ce README.
