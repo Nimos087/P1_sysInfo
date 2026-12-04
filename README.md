@@ -76,7 +76,9 @@ Le programme n’écrit pas de résultat sur la sortie standard.
 make test
 ```
 
-Cette cible compile les programmes si nécessaire, lance les philosophes avec 2, 4 et 16 threads, puis lance les producteurs-consommateurs et les lecteurs-écrivains avec un thread de chaque type.
+Cette cible lance le script `experiments.sh` à la racine du projet. Il compile les trois programmes, exécute les 75 mesures de la partie 1 (trois programmes, cinq configurations, cinq répétitions), puis affiche les CSV dans le feedback. La sortie standard des programmes mesurés est supprimée; les temps et les en-têtes sont affichés après chaque série.
+
+Pour une soumission sur le serveur INGInious, inclure `experiments.sh` à la racine de l'archive et lancer le test complet de la partie 1 en une soumission. Les 75 mesures ont pris environ 75 secondes sur la machine de développement, sous la limite de six minutes. Le temps devra tout de même être confirmé dans le feedback du serveur. Cela utilise une soumission sur le quota de dix et en laisse neuf pour la partie 2.
 
 ## Mesurer les performances
 
