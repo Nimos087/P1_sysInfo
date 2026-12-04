@@ -37,7 +37,7 @@ def plot(measurements, title, x_label, file_name):
     )
     plt.title(title)
     plt.xlabel(x_label)
-    plt.ylabel("Temps d'execution (ms)")
+    plt.ylabel("Temps d'exécution (ms)")
     plt.ylim(bottom=0)
     plt.grid(True)
     plt.savefig(file_name)
@@ -47,7 +47,7 @@ def plot(measurements, title, x_label, file_name):
 philosophes = read_csv("results/part1/philosophes.csv","threads")
 plot(
     philosophes,
-    "Probleme des philosophes",
+    "Problème des philosophes",
     "Nombre de philosophes",
     "graphes/philosophes.pdf",
 )
@@ -63,7 +63,7 @@ plot(
 reader_writer = read_csv("results/part1/reader_writer.csv","total_threads")
 plot(
     reader_writer,
-    "Lecteurs-ecrivains",
+    "Lecteurs-écrivains",
     "Nombre total de threads",
     "graphes/reader_writer.pdf",
 )
